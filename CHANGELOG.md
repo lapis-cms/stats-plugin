@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 – 2026-12-22
 
 - Added MCP support for Lapis 1.3+: read-only `stats_summary` tool (`period`: `7d`/`30d`/`12m`/`all`, optional `today`) and `lapis://stats/summary` JSON resource.
 
