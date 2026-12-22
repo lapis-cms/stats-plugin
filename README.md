@@ -32,3 +32,10 @@ The same person on two days is two visitors, and two people behind one address w
 The counts per day are kept for good (they are small), so every period can be shown later: the panel adds them up per day or per month. They come from a Tempest migration, on SQLite, MySQL and PostgreSQL.
 
 The texts are under `stats.*` (English and Hungarian included); a site changes them in its own `app/localization.<locale>.yml`.
+
+## MCP
+
+With Lapis 1.3+, the plugin registers read-only MCP capabilities automatically over both stdio (`./lapis mcp`) and remote HTTP (`/_lapis/mcp`):
+
+- **Tool `stats_summary`:** returns views, daily visitors, per-day or per-month series, top pages and top referrers. Accepts optional `period` (`7d`, `30d` default, `12m`, or `all`) and `today` (`YYYY-MM-DD`).
+- **Resource `lapis://stats/summary`:** returns the last 30 days summary as `application/json`.
