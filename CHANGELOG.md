@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-23
+
+- Remove the Composer advisory exception and test with the patched Tempest 3.x branch.
+- Audit dependencies weekly, pin GitHub Actions and verify Packagist updates after each release.
+
 ## 1.1.0 – 2026-12-22
 
 - Added MCP support for Lapis 1.3+: read-only `stats_summary` tool (`period`: `7d`/`30d`/`12m`/`all`, optional `today`) and `lapis://stats/summary` JSON resource.
