@@ -1,6 +1,6 @@
 # Lapis statistics
 
-Simple visitor statistics for [Lapis CMS](https://lapis-cms.dev), without cookies: page views, visitors and the sites they came from, in the toolbar (More → Statistics), for the last 7 or 30 days day by day, or the last 12 months or all time month by month.
+Open **More → Statistics** in [Lapis CMS](https://lapis-cms.dev) to see page views, visitor counts and the sites that sent visitors to you. Choose daily totals for the last 7 or 30 days, or monthly totals for the last 12 months or all time.
 
 ```bash
 composer require lapis/stats
@@ -16,9 +16,11 @@ A path is only counted when it is a page of the site, since anyone can send one.
 
 ## Without cookies, without IP addresses
 
-A visitor is a keyed hash of the day, the IP address and the browser (with `SIGNING_KEY`), so the same visitor counts once a day. The hash is kept only for that day and deleted on the next, and the address itself is never stored. The plugin sets no cookie and stores nothing in the browser, so it needs no consent and does not belong in the cookie notice.
+The plugin uses `SIGNING_KEY` to calculate a daily identifier from the date, IP address and browser. It counts each identifier once per day and deletes it the next day. It does not store the IP address, set cookies or save data in the browser.
 
-The same person on two days is two visitors, and two people behind one address with the same browser are one.
+Check which privacy notices and consent rules apply to your site.
+
+Someone who visits on two days counts twice. Two people who share an IP address and use the same browser on the same day may count as one visitor.
 
 ## What is stored
 
@@ -31,7 +33,7 @@ The same person on two days is two visitors, and two people behind one address w
 
 The counts per day are kept for good (they are small), so every period can be shown later: the panel adds them up per day or per month. They come from a Tempest migration, on SQLite, MySQL and PostgreSQL.
 
-The texts are under `stats.*` (English and Hungarian included); a site changes them in its own `app/localization.<locale>.yml`.
+The plugin includes English and Hungarian translations. To change the wording, override `stats.*` in `app/localization.<locale>.yml`.
 
 ## MCP
 
